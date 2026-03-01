@@ -1,0 +1,153 @@
+body {
+    background-color: #333;
+    font-family: 'Poppins', sans-serif;
+    margin:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    min-height:100vh;
+    color:white;
+    text-align:center;
+    padding-top: 50px;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+/* Cake container */
+.cake {
+    position: relative;
+    width: 250px;
+    height: 200px;
+    margin-top: 20px;
+    cursor: pointer;
+    perspective: 800px; /* adds depth for 3D effect */
+}
+
+/* Plate */
+.plate {
+    width: 270px;
+    height: 110px;
+    position: absolute;
+    bottom: -10px;
+    left: -10px;
+    background: linear-gradient(to bottom, #ccc, #999);
+    border-radius: 50%;
+    box-shadow: 0 2px 0 #aaa, 0 4px 0 #aaa, 0 5px 40px rgba(0,0,0,0.5);
+}
+
+/* 3D Cake Layers */
+.layer {
+    position: absolute;
+    display: block;
+    width: 250px;
+    height: 100px;
+    border-radius: 50%;
+    box-shadow: inset -5px -5px 20px rgba(0,0,0,0.2),
+                inset 5px 5px 20px rgba(255,255,255,0.2);
+    transform-style: preserve-3d;
+}
+
+.layer-top { top: 0; background: linear-gradient(to bottom, #ffb6c1, #ff99c8); }
+.layer-middle { top: 33px; background: linear-gradient(to bottom, #ff7f9a, #ff5c8a); }
+.layer-bottom { top: 66px; background: linear-gradient(to bottom, #ff4d6a, #ff3366); }
+
+/* Icing */
+.icing {
+    top: 2px;
+    left: 5px;
+    width: 240px;
+    height: 90px;
+    background: linear-gradient(to bottom, #ffe6f0, #ffccd9);
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: inset -3px -3px 8px rgba(0,0,0,0.2),
+                inset 3px 3px 8px rgba(255,255,255,0.4);
+}
+.icing::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    right: 5px;
+    bottom: 6px;
+    left: 5px;
+    background-color: #fff0f5;
+    border-radius: 50%;
+    box-shadow: 0 0 4px #fff0f5, 0 0 4px #fff0f5, 0 0 4px #fff0f5;
+    z-index: 1;
+}
+
+/* Drips */
+.drip {
+    display: block;
+    width: 50px;
+    height: 60px;
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+    background: linear-gradient(to bottom, #ff99c8, #ff66a3);
+    position: absolute;
+}
+.drip1 { top: 53px; left: 5px; transform: skewY(15deg); height: 48px; width: 40px; }
+.drip2 { top: 69px; left: 181px; transform: skewY(-15deg); }
+.drip3 { top: 54px; left: 90px; width: 80px; border-bottom-left-radius: 40px; border-bottom-right-radius: 40px; }
+
+/* Candle */
+.candle {
+    background: linear-gradient(to bottom, #a60b0b, #7B020B);
+    width: 16px;
+    height: 50px;
+    border-radius: 8px / 4px;
+    position: absolute;
+    z-index: 10;
+}
+.candle::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 16px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #d42b2b;
+}
+
+/* Flame */
+.flame {
+    position: absolute;
+    background: radial-gradient(circle, orange 0%, darkorange 70%);
+    width: 15px;
+    height: 35px;
+    border-radius: 10px 10px 10px 10px / 25px 25px 10px 10px;
+    top: -34px;
+    left: 50%;
+    margin-left: -7.5px;
+    z-index: 10;
+    box-shadow: 0 0 10px rgba(255,165,0,0.5),
+                0 0 20px rgba(255,165,0,0.5),
+                0 0 60px rgba(255,165,0,0.5),
+                0 0 80px rgba(255,165,0,0.5);
+    transform-origin: 50% 90%;
+    animation: flicker 1s ease-in-out alternate infinite;
+}
+
+@keyframes flicker {
+    0% { transform: skewX(5deg); }
+    25% { transform: skewX(-5deg); }
+    50% { transform: skewX(10deg); }
+    75% { transform: skewX(-10deg); }
+    100% { transform: skewX(5deg); }
+}
+
+#blowBtn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 24px;
+    color: #ffccff;
+}

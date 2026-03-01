@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Birthday</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="center">
+
+<h1 id="greet"></h1>
+
+<script>
+const name = localStorage.getItem("birthdayName");
+document.getElementById("greet").innerText = 
+"Happy Birthday " + name + " 🎉💖";
+</script>
+
+</body>
+</html>
